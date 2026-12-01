@@ -15,6 +15,9 @@ HOROSCOPE = "Virgo, the stars say your Friday deploy will go perfectly — which
 
 def main() -> None:
     # The gate accepts 1-159 characters of UTF-8 text, a single line.
+    # Keep the line clean: no leading/trailing space, no hidden newline
+    # inside it, so the file the grader reads is exactly one line.
+    assert HOROSCOPE == HOROSCOPE.strip(), "horoscope must not have edge whitespace"
     assert 1 <= len(HOROSCOPE) <= 159, "horoscope must be 1-159 characters"
     assert "\n" not in HOROSCOPE, "horoscope must be a single line"
     output_dir = os.environ.get("OUTPUT_DIR", "/output")
